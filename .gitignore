@@ -1,0 +1,45 @@
+# Local tooling
+.python-version
+
+# Virtual environments
+.venv/
+venv/
+env/
+new/
+
+# Data and generated outputs
+data/
+outputs/
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Environment and secrets
+.env
+.env.local
+*.pem
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# ChromaDB / index (optional: remove if you want to track a small sample)
+# data/index/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Logs
+*.log
+logs/
