@@ -131,7 +131,7 @@ dwiti/
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/whats-the-sota.git
+git clone https://github.com/YOUR_USERNAME/whats-the-sota.git   # replace with your repo URL
 cd whats-the-sota
 python3 -m venv .venv
 source .venv/bin/activate   # or: .venv\Scripts\activate on Windows
@@ -201,6 +201,24 @@ The synthesizer produces a structured report, for example:
 
 ---
 
+## Pushing to GitHub
+
+If you created this repo locally and want to publish it as **whats-the-sota**:
+
+1. On GitHub: **New repository** → name: `whats-the-sota` → Create (no README/license).
+2. Locally:
+
+```bash
+cd /path/to/dwiti
+git remote add origin https://github.com/YOUR_USERNAME/whats-the-sota.git
+git branch -M main
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME` with your GitHub username.
+
+---
+
 ## License
 
-MIT (or your choice). See [LICENSE](LICENSE) if present.
+MIT. See [LICENSE](LICENSE).
