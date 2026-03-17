@@ -1,6 +1,8 @@
 # What's the SoTA?
 
-**Autonomous deep research agent** that ingests your PDF papers, runs a multi-agent literature review, and produces **state-of-the-art summaries + research gap reports**—with optional self-correction over conflicting citations.
+Hi, thanks for visiting my slice of the internet. This is a hobby project I made over 2 weeks trying to build a workflow for an autonomous deep research agents. This basically ingests your PDF papers, runs a multi-agent literature review, and produces summary and a structured research gap report. I run this locally on Ollama on a Llama v3 model on a Macbook M5 Air, with 16 GB RAM using MPS. Next order of business for me is to figure out how I can optimize this to improve retrieval on PDFs, improve long context memory and make things faster all the while running on my local system.
+
+Call me cheap:)
 
 ---
 
@@ -59,10 +61,7 @@ flowchart TB
   C -.->|needs_research| R
 ```
 
-- **Data layer:** PDFs → (optional Marker or built-in pypdf) → cleaned Markdown → chunking → **ChromaDB** for semantic search.
-- **Agents:** Planner decomposes the question; Retriever fetches relevant chunks; Analyst summarizes papers; Cross-checker finds conflicts; Gap finder proposes gaps; Synthesizer writes the report; Critic can trigger another retrieval round.
-
-### Multi-agent flow (detail)
+### Here's an impressive mermaid diagram Claude built based on my code. I think this puts things across pretty neatly
 
 ```mermaid
 sequenceDiagram
@@ -91,40 +90,13 @@ sequenceDiagram
   Synthesizer->>Critic: Report
   Critic->>User: Final report (or loop back to Retriever)
 ```
-
 ---
 
-## Features
+## Problems
 
-| Feature | Description |
-|--------|-------------|
-| **PDF → index** | Ingest 1000+ papers: pypdf-based extraction (no Marker required), optional Marker for higher fidelity. |
-| **Semantic search** | ChromaDB + SentenceTransformer embeddings; filter by metadata later if needed. |
-| **Multi-agent review** | LangGraph: Planner → Retriever → Analyst → Cross-checker → Gap finder → Synthesizer → Critic. |
-| **Self-correction** | Critic can request more evidence; follow-up queries re-run retrieval and append to state. |
-| **Local or API LLM** | Default: **Ollama** (e.g. `llama3`). Override with `LLM_MODEL` / `LLM_BASE_URL` for DeepSeek, OpenAI, etc. |
-| **CLI** | `ingest-pdfs` and `run-review`; report written to Markdown (and optionally JSON). |
+Pretty slow right now, across 15 PDFs I downloaded on test time scaling for videos, it takes close to 5.9 minutes.
 
----
 
-## Project layout
-
-```
-dwiti/
-├── src/deep_research_agent/
-│   ├── config.py          # LLM and embedding config (env-based)
-│   ├── cli.py             # Typer CLI: ingest-pdfs, run-review
-│   ├── models/            # Pydantic: document, state, report
-│   ├── pdf_ingest/        # PDF → Markdown → chunks (pypdf or Marker)
-│   ├── vectorstore/       # ChromaDB wrapper
-│   ├── agents/            # Planner, Retriever, Analyst, CrossChecker, GapFinder, Synthesizer, Critic
-│   └── graph/             # LangGraph definition
-├── pyproject.toml
-├── README.md
-└── .gitignore
-```
-
----
 
 ## Getting started
 
@@ -158,7 +130,7 @@ python -m deep_research_agent.cli ingest-pdfs \
 
 ### 4. Run a literature review
 
-**Using Ollama (default, no API key):**
+**Best part, completely local, use Ollama and Mac's MPS:**
 
 ```bash
 ollama pull llama3
@@ -168,54 +140,14 @@ python -m deep_research_agent.cli run-review \
   --output-path outputs/report.md
 ```
 
-**Using an API (e.g. DeepSeek / OpenAI):**
-
-```bash
-export LLM_MODEL=deepseek-reasoner
-export LLM_BASE_URL=https://api.deepseek.com/v1
-export LLM_API_KEY=sk-...
-python -m deep_research_agent.cli run-review --query "..." --index-dir data/index --output-path outputs/report.md
-```
-
 Reports are written to `outputs/report.md` (and can be extended to JSON).
-
----
-
-## Example output (excerpt)
-
-The synthesizer produces a structured report, for example:
-
-- **Problem definition & scope**  
-- **Methods / taxonomy** (e.g. test-time training, video transformers, benchmarks)  
-- **Key findings** (per-paper summaries and metrics where available)  
-- **Conflicts & limitations** (e.g. differing setups, missing comparisons)  
-- **Research gaps** (concrete open questions and suggested experiments)
 
 ---
 
 ## Requirements
 
-- **Python** 3.9+
-- **Ollama** (optional but recommended for local runs); or any OpenAI-compatible API for the LLM
-- No GPU required for the default pypdf + ChromaDB + SentenceTransformer pipeline; GPU can help for large ingestion or optional Marker
+Specifically configured it to run on Apple MPS, no GPU needed:)
 
----
-
-## Pushing to GitHub
-
-If you created this repo locally and want to publish it as **whats-the-sota**:
-
-1. On GitHub: **New repository** → name: `whats-the-sota` → Create (no README/license).
-2. Locally:
-
-```bash
-cd /path/to/dwiti
-git remote add origin https://github.com/YOUR_USERNAME/whats-the-sota.git
-git branch -M main
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ---
 
