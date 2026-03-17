@@ -2,7 +2,9 @@
 
 Hi, thanks for visiting my slice of the internet. This is a hobby project I made over 2 weeks trying to build a workflow for an autonomous deep research agents. This basically ingests your PDF papers, runs a multi-agent literature review, and produces summary and a structured research gap report. I run this locally on Ollama on a Llama v3 model on a Macbook M5 Air, with 16 GB RAM using MPS. Next order of business for me is to figure out how I can optimize this to improve retrieval on PDFs, improve long context memory and make things faster all the while running on my local system.
 
-Call me cheap:)
+Call me cheap but also efficient. Might spend a few bucks trying to run this on hosted GPUs and gauge the performance gap:)
+
+Claude helped me build amazing albeit unasthetic mermaid visuals that hopefully will give you a better idea of what this is. Might spend a weekend creating a more aesthetic diagram. Keep checking this out.
 
 ---
 
